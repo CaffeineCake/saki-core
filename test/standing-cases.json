@@ -1,0 +1,39 @@
+{
+ "note": "Made-up talk, read by requests.test.mjs. The fields of the lines are explained in server/lines.mjs",
+ "hits": [
+  {"line":"형이랑 크게 싸웠어","words":["형"],"want":true},
+  {"line":"형은 부산 살아","words":["형"],"want":true},
+  {"line":"형광등을 갈았어","words":["형"],"want":false},
+  {"line":"인형을 샀어","words":["형"],"want":false},
+  {"line":"작은형이 왔어","words":["형"],"want":false},
+  {"line":"형들한테는 말했어","words":["형"],"want":true},
+  {"line":"형이랑 크게 싸웠어","words":["형 싸"],"want":true},
+  {"line":"형이 밥을 샀어","words":["형 싸"],"want":false},
+  {"line":"싸게 샀어","words":["형 싸"],"want":false},
+  {"line":"배 타고 갔어","words":["배"],"want":true},
+  {"line":"택배가 왔어","words":["배"],"want":false},
+  {"line":"My Brother moved","words":["brother"],"want":true},
+  {"line":"치과 예약 화요일","words":["치과","우도"],"want":true},
+  {"line":"회사 회식이 있었어","words":["회사 회식"],"want":true},
+  {"line":"회식은 회사 근처에서","words":["회사 회식"],"want":true},
+  {"line":"회사에 갔어","words":["회사 회식"],"want":false},
+  {"line":"개를 키워","words":["개"],"want":true},
+  {"line":"개발을 시작했어","words":["개"],"want":false},
+  {"line":"아무 말","words":[],"want":false},
+  {"line":"C++ 공부 중이야","words":["c++"],"want":true}
+ ],
+ "together": [
+  {"rows":[{"id":1,"kind":"talk","text":"치과 예약을 화요일로 잡았어"},{"id":2,"kind":"talk","text":"고양이 이름은 보리야"},{"id":3,"kind":"note","text":"치과 얘기는 잊어 줘","forget":["치과"]},{"id":4,"kind":"talk","text":"형이랑 크게 싸웠어"},{"id":5,"kind":"talk","text":"형광등을 갈았어"},{"id":6,"kind":"talk","text":"엄마 생신이라 케이크 샀어"},{"id":7,"kind":"note","text":"형이랑 싸운 얘기 꺼내지 마","forget":["형 싸"]},{"id":8,"kind":"talk","text":"형이랑 싸운 얘기 꺼내지 마","asked":7},{"id":9,"kind":"talk","text":"보리 얘기는 잊어 줘 라는 노래 제목이 웃겨"},{"id":10,"kind":"talk","text":"형이 밥 사 줬어"}],"gone":[1,3,4,7,8]},
+  {"rows":[{"id":1,"kind":"talk","text":"치과 예약을 화요일로 잡았어"},{"id":2,"kind":"talk","text":"고양이 이름은 보리야"},{"id":3,"kind":"note","text":"치과 얘기는 잊어 줘","forget":["치과"]},{"id":4,"kind":"talk","text":"형이랑 크게 싸웠어"},{"id":5,"kind":"talk","text":"형광등을 갈았어"},{"id":6,"kind":"talk","text":"엄마 생신이라 케이크 샀어"},{"id":7,"kind":"note","text":"형이랑 싸운 얘기 꺼내지 마","forget":["형 싸"]},{"id":8,"kind":"talk","text":"형이랑 싸운 얘기 꺼내지 마","asked":7},{"id":9,"kind":"talk","text":"보리 얘기는 잊어 줘 라는 노래 제목이 웃겨"},{"id":10,"kind":"talk","text":"형이 밥 사 줬어"},{"id":11,"kind":"note","text":"형 얘기 해도 돼","again":["형 싸"]}],"gone":[1,3,7,8]},
+  {"rows":[{"id":1,"kind":"talk","text":"치과 예약을 화요일로 잡았어"},{"id":2,"kind":"talk","text":"고양이 이름은 보리야"},{"id":3,"kind":"note","text":"치과 얘기는 잊어 줘","forget":["치과"]},{"id":4,"kind":"talk","text":"형이랑 크게 싸웠어"},{"id":5,"kind":"talk","text":"형광등을 갈았어"},{"id":6,"kind":"talk","text":"엄마 생신이라 케이크 샀어"},{"id":7,"kind":"note","text":"형이랑 싸운 얘기 꺼내지 마","forget":["형 싸"]},{"id":8,"kind":"talk","text":"형이랑 싸운 얘기 꺼내지 마","asked":7},{"id":9,"kind":"talk","text":"보리 얘기는 잊어 줘 라는 노래 제목이 웃겨"},{"id":10,"kind":"talk","text":"형이 밥 사 줬어"},{"id":11,"kind":"note","text":"아까 건 취소","undo":7}],"gone":[1,3,7,8]},
+  {"rows":[{"id":1,"kind":"talk","text":"치과 예약을 화요일로 잡았어"},{"id":2,"kind":"talk","text":"고양이 이름은 보리야"},{"id":3,"kind":"note","text":"치과 얘기는 잊어 줘","forget":["치과"]},{"id":4,"kind":"talk","text":"형이랑 크게 싸웠어"},{"id":5,"kind":"talk","text":"형광등을 갈았어"},{"id":6,"kind":"talk","text":"엄마 생신이라 케이크 샀어"},{"id":7,"kind":"note","text":"형이랑 싸운 얘기 꺼내지 마","forget":["형 싸"]},{"id":8,"kind":"talk","text":"형이랑 싸운 얘기 꺼내지 마","asked":7},{"id":9,"kind":"talk","text":"보리 얘기는 잊어 줘 라는 노래 제목이 웃겨"},{"id":10,"kind":"talk","text":"형이 밥 사 줬어"},{"id":11,"kind":"note","text":"치과 얘기 해도 돼","again":["치과"]}],"gone":[3,4,7,8]},
+  {"rows":[{"id":1,"kind":"talk","text":"치과 예약을 화요일로 잡았어"},{"id":2,"kind":"talk","text":"고양이 이름은 보리야"},{"id":3,"kind":"note","text":"치과 얘기는 잊어 줘","forget":["치과"]},{"id":4,"kind":"talk","text":"형이랑 크게 싸웠어"},{"id":5,"kind":"talk","text":"형광등을 갈았어"},{"id":6,"kind":"talk","text":"엄마 생신이라 케이크 샀어"},{"id":7,"kind":"note","text":"형이랑 싸운 얘기 꺼내지 마","forget":["형 싸"]},{"id":8,"kind":"talk","text":"형이랑 싸운 얘기 꺼내지 마","asked":7},{"id":9,"kind":"talk","text":"보리 얘기는 잊어 줘 라는 노래 제목이 웃겨"},{"id":10,"kind":"talk","text":"형이 밥 사 줬어"},{"id":11,"kind":"note","text":"형 얘기 해도 돼","again":["형 싸"]},{"id":12,"kind":"note","text":"역시 형 얘기는 하지 마","forget":["형"]}],"gone":[1,3,4,7,8,10,11,12]},
+  {"rows":[{"id":1,"kind":"talk","text":"수영 등록했어"},{"id":2,"kind":"talk","text":"요가 매트 샀어"},{"id":3,"kind":"note","text":"운동 얘기는 꺼내지 마","forget":["수영","요가"]},{"id":4,"kind":"talk","text":"수영 얘기는 해도 돼","again":["수영"]}],"gone":[2,3]},
+  {"rows":[{"id":1,"kind":"talk","text":"치과 다녀왔어"},{"id":2,"kind":"talk","text":"우도 다녀왔어"},{"id":3,"kind":"note","text":"치과, 우도 얘기는 잊어 줘","forget":["치과","우도"]},{"id":4,"kind":"note","text":"우도 얘기는 해도 돼","again":["우도"]}],"gone":[1,3]},
+  {"rows":[{"id":1,"kind":"talk","text":"My brother moved to Busan"},{"id":2,"kind":"note","text":"never bring up my brother","forget":["brother"]},{"id":3,"kind":"talk","text":"my brother called today"}],"gone":[1,2]},
+  {"rows":[{"id":1,"kind":"talk","text":"면접 떨어졌어"},{"id":2,"kind":"talk","text":"면접 얘기 그만"},{"id":3,"kind":"note","text":"면접 얘기 그만","forget":["면접"],"said":2},{"id":4,"kind":"note","text":"면접 얘기 해도 돼","again":["면접"]}],"gone":[2,3]},
+  {"rows":[{"id":1,"kind":"talk","text":"커피를 끊었어"},{"id":2,"kind":"talk","text":"라면 먹었어"},{"id":3,"kind":"note","text":"방금 건 잊어 줘","forget":["라면 먹었어"]},{"id":4,"kind":"note","text":"라면 얘기 하지 마","forget":["라면"]}],"gone":[2,3,4]},
+  {"rows":[{"id":1,"kind":"talk","text":"형이 이사했어"},{"id":2,"kind":"note","text":"형 얘기는 꺼내지 마","forget":["형"]},{"id":3,"kind":"talk","text":"형이 생일을 잊어서 서운해. 형 얘기는 꺼내지 마"},{"id":4,"kind":"note","text":"형 얘기는 꺼내지 마","forget":["형"],"undo":2}],"gone":[1,2,3,4]},
+  {"rows":[{"id":1,"kind":"talk","text":"형이 이사했어"},{"id":2,"kind":"note","text":"형 얘기는 꺼내지 마","forget":["형"]},{"id":3,"kind":"talk","text":"형이 생일을 잊어서 서운해. 형 얘기는 꺼내지 마"},{"id":4,"kind":"note","text":"형 얘기는 꺼내지 마","forget":["형"],"undo":2},{"id":5,"kind":"note","text":"방금 거 취소","undo":4}],"gone":[2,4]}
+ ]
+}

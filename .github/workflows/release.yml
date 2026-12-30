@@ -1,0 +1,26 @@
+# A version tag (v0.1.0-beta.6) makes the install file and a release for it, in the public repository only
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: node tools/pack.mjs
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          printf '%s\n\n%s\n' \
+            "Public beta. Download saki-core-$V.mcpb below to install it in the Claude desktop app. Please read LICENSE before you use the code." \
+            "공개 베타입니다. 클로드 데스크톱 앱에 설치하려면 아래의 saki-core-$V.mcpb 를 받으세요. 코드를 쓰기 전에 LICENSE 를 읽어 주세요." > notes.md
+          gh release create "$GITHUB_REF_NAME" "dist/saki-core-$V.mcpb" --title "SAKi Core $V" --notes-file notes.md --prerelease --verify-tag

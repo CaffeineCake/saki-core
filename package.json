@@ -1,0 +1,8 @@
+{
+  "name": "saki-core",
+  "version": "0.1.0-beta.6",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/*.test.mjs", "pack": "node tools/pack.mjs" }
+}

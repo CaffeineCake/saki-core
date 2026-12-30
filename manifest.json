@@ -1,0 +1,25 @@
+{
+  "manifest_version": "0.3",
+  "name": "saki-core",
+  "display_name": "SAKi Core",
+  "version": "0.1.0-beta.6",
+  "description": "Long-term memory for everyday talk with Claude, kept in a folder on your own computer.",
+  "long_description": "Claude opens this memory at the start of a chat, saves the talk as you go, looks things up in it, and tidies finished days into lasting memories when you ask. Everything is kept in one folder on your computer. The program itself sends nothing over the internet; what Claude reads from it or tidies becomes part of your conversation with Claude.",
+  "author": { "name": "CaffeineCake" },
+  "license": "SEE LICENSE IN LICENSE",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": { "command": "node", "args": ["${__dirname}/server/index.js"], "env": { "SAKI_CORE_FOLDER": "${user_config.memory_folder}" } }
+  },
+  "tools": [
+    { "name": "memory_turn", "description": "Opens what the AI remembers about you, and saves the talk, turn by turn" },
+    { "name": "memory_search", "description": "Looks for something said earlier" },
+    { "name": "memory_remember", "description": "Remembers or forgets what you ask it to" },
+    { "name": "memory_tidy", "description": "Tidies finished days into lasting memories, when you ask" }
+  ],
+  "user_config": {
+    "memory_folder": { "type": "directory", "title": "Memory folder", "description": "Where the memory is kept. Leave it empty to use the folder SAKiCore in your home folder. Avoid folders synced by OneDrive, iCloud or Dropbox.", "required": false }
+  },
+  "compatibility": { "platforms": ["darwin", "win32"], "runtimes": { "node": ">=20" } }
+}

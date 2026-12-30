@@ -1,0 +1,70 @@
+{
+ "about": "What is masked around the word \"password\", and what stays. All made up. hide = [text, the part that is masked]",
+ "hide": [
+  [
+   "비밀번호를 blue7788로 바꿨어",
+   "blue7788"
+  ],
+  [
+   "비번을 tiger88로 했어",
+   "tiger88"
+  ],
+  [
+   "비번을 \"tiger88\"로 했어",
+   "tiger88"
+  ],
+  [
+   "암호를 7a7b7c으로 해 놨어",
+   "7a7b7c"
+  ],
+  [
+   "패스워드를 p@ss7788! 이걸로",
+   "p@ss7788!"
+  ],
+  [
+   "my password is hunter22",
+   "hunter22"
+  ],
+  [
+   "My Password is hunter22.",
+   "hunter22"
+  ],
+  [
+   "Oh, the password is Blue-Sky9, ok?",
+   "Blue-Sky9"
+  ],
+  [
+   "비번은 tiger88이야",
+   "tiger88이야"
+  ],
+  [
+   "비밀번호: blue7788",
+   "blue7788"
+  ],
+  [
+   "password hunter22",
+   "hunter22"
+  ],
+  [
+   "비번 바꿨어. 비밀번호를 blue7788로 했고 3시 30분에 만나",
+   "blue7788"
+  ]
+ ],
+ "keep": [
+  "비번 바꿨어. 3시 30분에 만나",
+  "비번 바꿨어 3시30분에 만나",
+  "비번을 3시30분에 바꿨어",
+  "비밀번호를 2026-12-24에 바꿨어",
+  "비밀번호를 15:30에 바꾸자",
+  "비번을 10:30pm에 바꿨어",
+  "비밀번호를 1234번 틀렸어",
+  "비밀번호를 까먹었어. 12월 24일 7시에 봐",
+  "비밀번호를 바꿨어, 회의는 14:00",
+  "my password is 10 characters long",
+  "My password is old. Meet at 15:30 on 2026-12-24",
+  "the password is 10am, haha",
+  "my password is wrong again",
+  "I changed my password. See you at 3pm on the 24th",
+  "blue7788은 내 게임 아이디야"
+ ]
+}

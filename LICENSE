@@ -1,0 +1,52 @@
+SAKi CORE LICENSE
+
+Copyright (c) 2026 CaffeineCake. All rights not given below are reserved.
+
+1. Words used here
+   "Independent developer" means a person or a small team that makes its own
+   programs or games.
+   "Company" means any other business or organization.
+   "Modified copy" means a copy in which any file of SAKi Core was
+   changed, added or removed. These are not modifications:
+   a. changing its settings;
+   b. writing or changing the documents that describe the AI's personality
+      (persona.md, nature.md);
+   c. packing the files with an ordinary build tool, as long as what they
+      do stays the same.
+
+2. Free of charge and without asking, you may:
+   a. use SAKi Core for yourself;
+   b. read the source, and change it for your own use;
+   c. as an independent developer, build it, changed or not, into a program
+      or game you are making and try it out there, until you release it.
+
+3. Free of charge, as an independent developer, you may distribute or sell
+   a program or game you made with SAKi Core in it, changed or not, if you
+   do two things:
+   a. Before you release it, write to support@projectsaki.com and wait for
+      the approval. The mail needs three things only: your name or your
+      team's, the name of the program or game, and where it will be
+      released.
+   b. Put this line in its credits or in its description:
+      Memory engine: SAKi Core - GitHub CaffeineCake
+      A link to github.com/CaffeineCake is welcome where one fits, but it is not a
+      condition.
+   The people who get it may use the copy as a part of it.
+
+4. You may not distribute a modified copy on its own, that is, other than
+   as a part of a program or game under section 3.
+
+5. Use by a company is not covered by this license. Please ask first:
+   support@projectsaki.com.
+
+6. Every copy you distribute must come with this file, unchanged.
+
+7. If you break these terms, your rights under this license end. They come
+   back if you put it right within 30 days after you are told about it.
+
+8. Your memories are yours. This license gives the author no right to
+   anything you save with SAKi Core.
+
+9. SAKi Core is provided "as is", without warranty of any kind. To the
+   extent the law allows, the author is not liable for any damage or loss of
+   data that comes from using it. Keep a backup of your memory folder.

@@ -1,0 +1,16 @@
+// examples/chat with a made-up AI: talks, closes, and knows it the next day
+import assert from 'node:assert/strict'; import { spawn } from 'node:child_process'; import { readFileSync, writeFileSync } from 'node:fs'; import { createServer } from 'node:http'; import { join } from 'node:path'; import { test } from 'node:test'; import { fileURLToPath } from 'node:url'; import { room as folder, row } from './help.mjs';
+const CHAT = fileURLToPath(new URL('../examples/chat/chat.mjs', import.meta.url));
+test('the example: talk, a tool, tidying, and the next day', async () => {
+  const dir = folder(), asked = []; const say = (text) => ({ stop_reason: 'end_turn', content: [{ type: 'text', text }] });
+  const brain = (r) => { // the last thing said decides
+    if (!r.system) { const m = r.messages[0].content, l = m.match(/^(r\d+) [^\n]*고래빵집/m)?.[1]; return say(`\`\`\`json\n${JSON.stringify(/강릉/.test(m) && l && /\[Lines|r\d+ /.test(m) ? { new: [row({ line: '강릉에서 고래빵집을 한다.', kind: 'relation', sources: [l] })], important: [l] } : {})}\n\`\`\``); }
+    const last = r.messages.findLast((m) => m.role === 'user').content; if (Array.isArray(last)) return say(`찾아보니 ${/단팥빵/.test(JSON.stringify(last)) ? '단팥빵이었어' : '모르겠어'}`);
+    return /뭐 추천/.test(last) ? { stop_reason: 'tool_use', content: [{ type: 'tool_use', id: 't1', name: 'memory_search', input: { question: last, words: ['메뉴', '추천'] } }] } : /메뉴/.test(last) ? say('단팥빵을 앞에 둬 봐') : say('오 멋지다');
+  };
+  const ai = createServer((q, s) => { let b = ''; q.on('data', (d) => { b += d; }).on('end', () => { const r = JSON.parse(b); asked.push(r); s.setHeader('content-type', 'application/json'); if (r.messages.at(-1).content === '고장') { s.statusCode = 529; s.end('{"error":{"message":"busy"}}'); } else s.end(JSON.stringify(brain(r))); }); }); await new Promise((ok) => ai.listen(0, '127.0.0.1', ok));
+  const run = (...lines) => new Promise((ok) => { const p = spawn(process.execPath, [CHAT], { env: { ...process.env, ANTHROPIC_API_KEY: 'made-up', ANTHROPIC_BASE_URL: `http://127.0.0.1:${ai.address().port}`, SAKI_CORE_API_FOLDER: dir }, stdio: ['pipe', 'pipe', 'pipe'] }); let out = ''; p.stdout.on('data', (d) => { out += d; }); p.stderr.on('data', (d) => { out += `ERR ${d}`; }); p.once('exit', () => ok(out)); p.stdin.end(`${lines.join('\n')}\n`); });
+  let out = await run('나는 강릉에서 고래빵집을 해', '고장', '빵집 메뉴 추천해 줘'); assert.match(out, /오 멋지다[\s\S]*529: busy[\s\S]*단팥빵을 앞에 둬/); assert.ok(!/ERR|not saved/.test(out), out); assert.deepEqual(asked.at(-1).messages.map((m) => m.role), ['user', 'assistant', 'user'], 'the turn that failed is taken back');
+  const f = join(dir, 'rooms', 'me', 'lines.jsonl'), l = readFileSync(f, 'utf8').trim().split('\n').map((x) => JSON.parse(x)); assert.deepEqual(l.slice(1).map((x) => x.kind), ['talk', 'mine', 'talk', 'mine']); writeFileSync(f, `${l.map((x) => JSON.stringify(x.at ? { ...x, at: x.at - 86400 } : x)).join('\n')}\n`); // a day goes by
+  out = await run('/tidy', '나한테 메뉴 뭐 추천했지?'); assert.match(out, /Everything up to yesterday is tidied/); assert.match(out, /단팥빵이었어/); assert.match(asked.at(-1).system, /고래빵집/); out = await run('나 왔어'); assert.match(asked.at(-1).system, /\[Lasting memories[\s\S]*강릉에서 고래빵집을 한다/); ai.close();
+});
